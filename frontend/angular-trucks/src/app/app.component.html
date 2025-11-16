@@ -1,0 +1,102 @@
+<div class="container">
+  <h1 style="margin-bottom: 20px;" >Fleet Management</h1>
+  <h2>Vehicle Registration</h2>
+
+  <!-- Input Form for vehicle registration -->
+  <form #vehicleForm="ngForm" class="vehicle-form">
+    
+    <!-- <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+      <legend style="font-weight: 600; padding: 0 8px;">Chassis Id</legend> -->
+          
+    <!-- Chassi Series -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Chassis Series</mat-label>
+      <input matInput name="chassisSeries" [(ngModel)]="newVehicle.chassisId.chassisSeries" required #chassisSeriesField="ngModel"/>
+      <mat-error *ngIf="chassisSeriesField.invalid && chassisSeriesField.touched">
+        Chassis Series is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Chassis Number -->
+    <mat-form-field appearance="fill" class="full-width" style="margin-left: 10px">
+      <mat-label>Chassis Number</mat-label>
+      <input matInput name="chassisNumber" [(ngModel)]="newVehicle.chassisId.chassisNumber" required min="1" pattern="^[0-9]+$" #chassisNumberField="ngModel"/>
+      <mat-error *ngIf="chassisNumberField.hasError('required') && chassisNumberField.touched">
+        Chassis number is required
+      </mat-error>
+      <mat-error *ngIf="chassisNumberField.hasError('pattern') && chassisNumberField.touched">
+        Must be a whole number
+      </mat-error>
+    </mat-form-field>    
+    <!-- </fieldset> -->
+
+    <!-- Type -->
+    <mat-form-field appearance="fill" class="full-width" >
+      <mat-label>Type</mat-label>
+      <mat-select name="type" [(ngModel)]="newVehicle.type" required #typeField="ngModel" (selectionChange)="onTypeChanged()">
+        <mat-option [value]="null" disabled>Select Type</mat-option>
+        <mat-option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</mat-option>
+        <!-- <mat-option [value]="VehicleType.Bus">Bus</mat-option>
+        <mat-option [value]="VehicleType.Car">Car</mat-option>
+        <mat-option [value]="VehicleType.Truck">Truck</mat-option> -->
+        <!-- <mat-option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</mat-option> -->
+      </mat-select>
+      <mat-error *ngIf="typeField.invalid && typeField.touched">
+        Type is required
+      </mat-error>
+    </mat-form-field>
+    
+    <!-- Passenger Count -->
+    <mat-form-field appearance="fill" class="full-width" style="margin-left: 10px">
+      <mat-label>Number of Passengers</mat-label>
+      <input 
+      matInput 
+      name="passengerCount"
+      [(ngModel)]="newVehicle.passengerCount"
+      readonly/>
+    </mat-form-field>
+
+        <!-- Color -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Color</mat-label>
+      <input matInput name="color" [(ngModel)]="newVehicle.color" required #colorField="ngModel"/>
+      <mat-error *ngIf="colorField.invalid && colorField.touched">
+        Color is required
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="addVehicle(vehicleForm)" style="margin-left: 50px;">
+      Add
+    </button>
+  </form>
+
+  <!-- Find by chassisId -->
+  <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+    <legend style="font-weight: 600; padding: 0 8px;">Search ChassisId</legend>
+    
+     <div style="margin-top: 20px;">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Chassis Series</mat-label>
+        <input matInput name="getByChassisSeries" [(ngModel)]="searchchassisSeries" />
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="full-width" style="margin-left: 10px">
+        <mat-label>Chassis Number</mat-label>
+        <input matInput name="getByChassisNumber" [(ngModel)]="searchchassisNumber" />
+      </mat-form-field>
+      </div>
+      <div>
+        <button mat-raised-button color="accent" (click)="searchVehicleByChassis()" style="margin-left: 25px;">Search</button>
+        <button mat-raised-button color="accent" (click)="clearSearch()" style="margin-left: 25px;">Clear Search</button>
+      </div>    
+  </fieldset>
+  
+  <!-- Vehicles List Component -->
+   <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-top: 10px">
+    <!-- <legend style="font-weight: 600; padding: 0 8px;">Vehicles List</legend> -->
+     <app-vehicle-list
+     [vehicles]="(filteredVehicle$ | async) ?? (vehicles$ | async) ?? []"
+     [filteredVehicle]="filteredVehicle$ | async"
+     (onChangeColor)="updateVehicleList($event)">
+    </app-vehicle-list>
+  </fieldset>
+</div>

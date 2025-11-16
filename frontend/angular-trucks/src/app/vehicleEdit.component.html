@@ -1,0 +1,16 @@
+`
+    <h2 mat-dialog-title>Edit Vehicle</h2>
+    <div mat-dialog-content>
+      
+      <!-- Color -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Color</mat-label>
+        <input matInput [(ngModel)]="data.color" />
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions align="end">
+      <button mat-button (click)="onCancel()">Cancel</button>
+      <button mat-button color="primary" (click)="onSave()">Save</button>
+    </div>
+  `
